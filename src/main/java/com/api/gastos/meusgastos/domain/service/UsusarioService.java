@@ -2,6 +2,7 @@ package com.api.gastos.meusgastos.domain.service;
 
 import com.api.gastos.meusgastos.domain.dto.usuario.UsuarioRequestDTO;
 import com.api.gastos.meusgastos.domain.dto.usuario.UsuarioResponseDTO;
+import com.api.gastos.meusgastos.domain.excption.ResourceBadRequestException;
 import com.api.gastos.meusgastos.domain.excption.ResourceNotFoundException;
 import com.api.gastos.meusgastos.domain.model.Usuario;
 import com.api.gastos.meusgastos.domain.repository.UsuarioRepository;
@@ -18,6 +19,11 @@ public class UsusarioService implements ICRUDService<UsuarioRequestDTO, UsuarioR
 
     @Autowired
     private ModelMapper mapper;
+
+    public UsusarioService(UsuarioRepository usuarioRepository, ModelMapper mapper) {
+        this.usuarioRepository = usuarioRepository;
+        this.mapper = mapper;
+    }
 
     @Override
     public List<UsuarioResponseDTO> obterTodos() {
@@ -46,19 +52,40 @@ public class UsusarioService implements ICRUDService<UsuarioRequestDTO, UsuarioR
 
     @Override
     public UsuarioResponseDTO cadastrar(UsuarioRequestDTO dto) {
+        if (!userValid(dto)) {
+            throw new ResourceBadRequestException("Email or passowrd null :(");
+        }
         Usuario user = mapper.map(dto, Usuario.class);
-        
+        // TODO criptografar a senha
+        user.setId(null);
+        user = usuarioRepository.save(user);
+
+        return mapper.map(user, UsuarioResponseDTO.class);
     }
 
     @Override
     public UsuarioResponseDTO atualizar(Long id, UsuarioRequestDTO dto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'atualizar'");
+        obterPorId(id);
+        if (!userValid(dto)) {
+            throw new ResourceBadRequestException("Email or passowrd null :(");
+        }
+
+        Usuario user = mapper.map(dto, Usuario.class);
+        // TODO criptografar a senha
+
+        user.setId(id);
+        user = usuarioRepository.save(user);
+
+        return mapper.map(user, UsuarioResponseDTO.class);
     }
 
     @Override
     public void deletar(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deletar'");
+        obterPorId(id);
+        usuarioRepository.deleteById(id);
+    }
+
+    private boolean userValid(UsuarioRequestDTO dto) {
+        return dto.getEmail() != null && dto.getSenha() != null;
     }
 }
