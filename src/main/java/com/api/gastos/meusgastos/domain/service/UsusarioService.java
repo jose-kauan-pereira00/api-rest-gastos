@@ -38,7 +38,7 @@ public class UsusarioService implements ICRUDService<UsuarioRequestDTO, UsuarioR
         Optional<Usuario> usuario = usuarioRepository.findById(id);
 
         if (usuario.isEmpty()) {
-            throw new ResourceNotFoundException("User Not found in the Data Base :(");
+            throw new ResourceNotFoundException("User Not found in the Data Base :( " + id);
         }
 
         return mapper.map(usuario.get(), UsuarioResponseDTO.class);
@@ -46,8 +46,8 @@ public class UsusarioService implements ICRUDService<UsuarioRequestDTO, UsuarioR
 
     @Override
     public UsuarioResponseDTO cadastrar(UsuarioRequestDTO dto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'cadastrar'");
+        Usuario user = mapper.map(dto, Usuario.class);
+        
     }
 
     @Override
