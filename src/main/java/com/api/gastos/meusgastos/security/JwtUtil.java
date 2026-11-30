@@ -1,11 +1,48 @@
 package com.api.gastos.meusgastos.security;
 
+import com.api.gastos.meusgastos.domain.model.Usuario;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import java.security.Key;
+import java.util.Date;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 @Component
 public class JwtUtil {
 
+    @Value("${auth.jwt.secret}")
     private String jwtSecret;
+
+    @Value("${auth.jwt-expiration-milliseg}")
     private Long jwtExpirationMilliseg;
-    
+
+    public String generateToken(Authentication auth) {
+        // Vai pegar a data e vai somar mais os milisegundos
+        Date dataExpiracao = new Date(
+            new Date(0).getTime() + jwtExpirationMilliseg
+        );
+
+        Usuario user = (Usuario) auth.getPrincipal();
+
+        try {
+            Key secret = Keys.hmacShaKeyFor(jwtSecret.getBytes("UTF-8"));
+
+            return Jwts.builder()
+                .setSubject(user.getUsername())
+                .setIssuedAt(new Date())
+                .setExpiration(dataExpiracao)
+                .signWith(secret)
+                .compact();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            return e.getMessage();
+        }
+    }
+
+    private Claims getClaims(String token) {
+        try
+    }
 }
