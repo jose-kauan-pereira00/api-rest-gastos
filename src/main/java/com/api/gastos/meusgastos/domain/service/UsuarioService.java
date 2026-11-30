@@ -59,6 +59,12 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
             throw new ResourceBadRequestException("Email or passowrd null :(");
         }
 
+        Optional<Usuario> opt = usuarioRepository.findByEmail(dto.getEmail());
+
+        if (opt.isPresent()) {
+            throw new ResourceBadRequestException("A user already exists in the database." + dto.getEmail());
+        }
+
         Usuario user = mapper.map(dto, Usuario.class);
 
         // TODO criptografar a senha
