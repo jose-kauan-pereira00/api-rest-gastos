@@ -82,6 +82,10 @@ public class JwtUtil {
 
         Date current = new Date(System.currentTimeMillis());
 
-        
+        if (email != null && current.before(dataExpiration)) {
+            return true;
+        }
+
+        return false;
     }
 }
