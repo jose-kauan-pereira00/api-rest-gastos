@@ -42,7 +42,24 @@ public class JwtUtil {
         }
     }
 
+
+    
+
     private Claims getClaims(String token) {
-        try
+        try {
+            Key secret = Keys.hmacShaKeyFor(jwtSecret.getBytes("UTF-8"));
+
+            Claims claims = Jwts.parser()
+                .setSigningKey(secret)
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
+
+            return claims;
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+
+            return null;
+        }
     }
 }
