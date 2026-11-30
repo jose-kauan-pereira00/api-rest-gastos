@@ -82,6 +82,7 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
 
         user.setId(id);
         user.setDataInativacao(userBanco.getDataInativacao());
+        user.setDataCadastro(userBanco.getDataCadastro());
         user = usuarioRepository.save(user);
 
         return mapper.map(user, UsuarioResponseDTO.class);
@@ -89,11 +90,15 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
 
     @Override
     public void deletar(Long id) {
-        UsuarioResponseDTO user = obterPorId(id);
-        Usuario putUser = mapper.map(user, Usuario.class);
+        Optional<Usuario> optUser = usuarioRepository.findById(id);
 
-        putUser.setDataInativacao(new Date());
-        usuarioRepository.save(putUser);
+        if (optUser.isEmpty()) {
+            throw new ResourceNotFoundException("User Not Found in data base");
+        }
+
+        Usuario user = optUser.get();
+        user.setDataInativacao(new Date());
+        usuarioRepository.save(user);
         // usuarioRepository.deleteById(id);
     }
 
