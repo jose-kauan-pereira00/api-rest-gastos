@@ -52,7 +52,6 @@ public class JwtUtil {
         return claims.getSubject();
     }
 
-
     private Claims getClaims(String token) {
         try {
             Key secret = Keys.hmacShaKeyFor(jwtSecret.getBytes("UTF-8"));
@@ -69,5 +68,20 @@ public class JwtUtil {
 
             return null;
         }
+    }
+
+    public boolean isValidToken(String token) {
+        Claims claims = getClaims(token);
+
+        if (claims == null) {
+            return false;
+        }
+
+        String email = claims.getSubject();
+        Date dataExpiration = claims.getExpiration();
+
+        Date current = new Date(System.currentTimeMillis());
+
+        
     }
 }
