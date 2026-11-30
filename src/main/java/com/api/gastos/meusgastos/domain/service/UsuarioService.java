@@ -12,7 +12,7 @@ import java.util.Optional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 
-public class UsusarioService implements ICRUDService<UsuarioRequestDTO, UsuarioResponseDTO> {
+public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioResponseDTO> {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
@@ -20,7 +20,7 @@ public class UsusarioService implements ICRUDService<UsuarioRequestDTO, UsuarioR
     @Autowired
     private ModelMapper mapper;
 
-    public UsusarioService(UsuarioRepository usuarioRepository, ModelMapper mapper) {
+    public UsuarioService(UsuarioRepository usuarioRepository, ModelMapper mapper) {
         this.usuarioRepository = usuarioRepository;
         this.mapper = mapper;
     }
