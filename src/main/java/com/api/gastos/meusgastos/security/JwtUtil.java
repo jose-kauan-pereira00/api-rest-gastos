@@ -31,9 +31,9 @@ public class JwtUtil {
             Key secret = Keys.hmacShaKeyFor(jwtSecret.getBytes("UTF-8"));
 
             return Jwts.builder()
-                .setSubject(user.getUsername())
-                .setIssuedAt(new Date())
-                .setExpiration(dataExpiracao)
+                .subject(user.getUsername())
+                .issuedAt(new Date())
+                .expiration(dataExpiracao)
                 .signWith(secret)
                 .compact();
         } catch (Exception e) {
@@ -42,8 +42,16 @@ public class JwtUtil {
         }
     }
 
+    public String getUserName(String token) {
+        Claims claims = getClaims(token);
 
-    
+        if (claims == null) {
+            return "Have Not Claims";
+        }
+
+        return claims.getSubject();
+    }
+
 
     private Claims getClaims(String token) {
         try {
