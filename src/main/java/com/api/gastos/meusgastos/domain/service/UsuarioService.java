@@ -64,6 +64,7 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
         // TODO criptografar a senha
 
         user.setId(null);
+        user.setDataCadastro(new Date());
         user = usuarioRepository.save(user);
 
         return mapper.map(user, UsuarioResponseDTO.class);
