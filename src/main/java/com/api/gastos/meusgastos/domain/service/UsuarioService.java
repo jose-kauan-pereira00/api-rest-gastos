@@ -7,6 +7,7 @@ import com.api.gastos.meusgastos.domain.excption.ResourceNotFoundException;
 import com.api.gastos.meusgastos.domain.model.Usuario;
 import com.api.gastos.meusgastos.domain.repository.UsuarioRepository;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import org.modelmapper.ModelMapper;
@@ -81,8 +82,15 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
 
     @Override
     public void deletar(Long id) {
-        obterPorId(id);
-        usuarioRepository.deleteById(id);
+        UsuarioResponseDTO user = obterPorId(id);
+
+        user.setDataInativacao(new Date());
+
+        UsuarioRequestDTO putUser = mapper.map(user, UsuarioRequestDTO.class);
+        
+
+        atualizar(id, null);
+        // usuarioRepository.deleteById(id);
     }
 
     private boolean userValid(UsuarioRequestDTO dto) {
