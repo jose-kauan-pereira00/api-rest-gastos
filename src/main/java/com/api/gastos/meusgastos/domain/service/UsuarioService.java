@@ -56,8 +56,11 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
         if (!userValid(dto)) {
             throw new ResourceBadRequestException("Email or passowrd null :(");
         }
+
         Usuario user = mapper.map(dto, Usuario.class);
+        
         // TODO criptografar a senha
+
         user.setId(null);
         user = usuarioRepository.save(user);
 
@@ -66,7 +69,7 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
 
     @Override
     public UsuarioResponseDTO atualizar(Long id, UsuarioRequestDTO dto) {
-        obterPorId(id);
+        UsuarioResponseDTO userBanco = obterPorId(id);
         if (!userValid(dto)) {
             throw new ResourceBadRequestException("Email or passowrd null :(");
         }
@@ -75,6 +78,7 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
         // TODO criptografar a senha
 
         user.setId(id);
+        user.setDataInativacao(userBanco.getDataInativacao());
         user = usuarioRepository.save(user);
 
         return mapper.map(user, UsuarioResponseDTO.class);
@@ -83,13 +87,10 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
     @Override
     public void deletar(Long id) {
         UsuarioResponseDTO user = obterPorId(id);
+        Usuario putUser = mapper.map(user, Usuario.class);
 
-        user.setDataInativacao(new Date());
-
-        UsuarioRequestDTO putUser = mapper.map(user, UsuarioRequestDTO.class);
-        
-
-        atualizar(id, null);
+        putUser.setDataInativacao(new Date());
+        usuarioRepository.save(putUser);
         // usuarioRepository.deleteById(id);
     }
 
