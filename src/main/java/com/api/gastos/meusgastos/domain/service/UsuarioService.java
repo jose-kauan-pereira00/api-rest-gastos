@@ -12,7 +12,9 @@ import java.util.List;
 import java.util.Optional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioResponseDTO> {
 
     @Autowired
@@ -58,7 +60,7 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
         }
 
         Usuario user = mapper.map(dto, Usuario.class);
-        
+
         // TODO criptografar a senha
 
         user.setId(null);
