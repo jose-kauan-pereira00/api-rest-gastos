@@ -6,6 +6,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import javax.naming.AuthenticationException;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -30,10 +32,10 @@ public class JwtAuthenticationFilter
     }
 
     @Override
-    public Authentication attempAuthentication(
+    public Authentication attemptAuthentication(
         HttpServletRequest request,
         HttpServletResponse response
-    ) throws AuthenticationException {
+    ) {
         try {
             LoginRequestDTO login = new ObjectMapper().readValue(
                 request.getInputStream(),
@@ -46,9 +48,15 @@ public class JwtAuthenticationFilter
                     login.getSenha()
                 );
 
-                Authentication authentication = 
+            Authentication authentication = authenticationManager.authenticate(
+                authToken
+            );
+
+            return authentication;
+        } catch (BadCredentialsException e) {
+            throw new BadCredentialsException("User or Password Invalid");
         } catch (Exception e) {
-            // TODO: handle exception
+            throw new InternalAuthenticationServiceException(e.getMessage());
         }
     }
 }
