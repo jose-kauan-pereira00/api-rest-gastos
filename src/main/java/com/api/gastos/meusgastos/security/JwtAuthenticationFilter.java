@@ -9,11 +9,11 @@ import com.api.gastos.meusgastos.domain.model.Usuario;
 import com.google.gson.Gson;
 import io.jsonwebtoken.Jwt;
 import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Date;
-import javax.naming.AuthenticationException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,6 +22,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import tools.jackson.databind.ObjectMapper;
 
@@ -105,14 +106,20 @@ public class JwtAuthenticationFilter
         HttpServletRequest request,
         HttpServletResponse response,
         AuthenticationException err
-    ) {
+    ) throws IOException, ServletException {
         String dataHora = ConversorData.converterDate(new Date());
 
         ErrorResposta erro = new ErrorResposta(
             dataHora,
-            HttpStatus.BAD_REQUEST.value(),
-            "Bad Request",
-            ex.getMessage()
+            401,
+            "Unauthorized",
+            err.getMessage()
         );
+
+        response.setStatus(401);
+
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json");
+        response.getWriter().write(new Gson().toJson(erro));
     }
 }
