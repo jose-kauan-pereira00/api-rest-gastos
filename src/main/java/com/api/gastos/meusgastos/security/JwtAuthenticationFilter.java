@@ -4,10 +4,12 @@ import com.api.gastos.meusgastos.domain.dto.usuario.LoginRequestDTO;
 import com.api.gastos.meusgastos.domain.dto.usuario.LoginResponseDTO;
 import com.api.gastos.meusgastos.domain.dto.usuario.UsuarioResponseDTO;
 import com.api.gastos.meusgastos.domain.model.Usuario;
+import com.google.gson.Gson;
 import io.jsonwebtoken.Jwt;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import javax.naming.AuthenticationException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,7 +77,7 @@ public class JwtAuthenticationFilter
         HttpServletResponse response,
         FilterChain chain,
         Authentication authResult
-    ) {
+    ) throws IOException {
         Usuario user = (Usuario) authResult.getPrincipal();
         String token = jwtUtil.generateToken(authResult);
 
@@ -87,6 +89,10 @@ public class JwtAuthenticationFilter
         LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
 
         loginResponseDTO.setToken("Bearer " + token);
-        loginResponseDTO.setUsuario(user);
+        loginResponseDTO.setUsuario(usuarioResponseDTO);
+
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json");
+        response.getWriter().write(new Gson().toJson(loginResponseDTO));
     }
 }
