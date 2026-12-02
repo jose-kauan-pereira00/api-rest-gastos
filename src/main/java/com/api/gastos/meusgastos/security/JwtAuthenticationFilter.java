@@ -95,4 +95,13 @@ public class JwtAuthenticationFilter
         response.setContentType("application/json");
         response.getWriter().write(new Gson().toJson(loginResponseDTO));
     }
+
+    @Override 
+    protected void unsuccessfulAuthentication(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        AuthenticationException err
+    ) {
+        
+    }
 }
