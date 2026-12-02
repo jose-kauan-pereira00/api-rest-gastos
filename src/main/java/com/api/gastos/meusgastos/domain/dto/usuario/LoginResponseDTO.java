@@ -1,11 +1,9 @@
 package com.api.gastos.meusgastos.domain.dto.usuario;
 
-import com.api.gastos.meusgastos.domain.model.Usuario;
-
 public class LoginResponseDTO {
 
     private String token;
-    private Usuario responseDTO;
+    private UsuarioResponseDTO responseDTO;
 
     public String getToken() {
         return token;
@@ -15,11 +13,11 @@ public class LoginResponseDTO {
         this.token = token;
     }
 
-    public Usuario getResponseDTO() {
+    public UsuarioResponseDTO getResponseDTO() {
         return responseDTO;
     }
 
-    public void setResponseDTO(Usuario responseDTO) {
+    public void setUsuario(UsuarioResponseDTO responseDTO) {
         this.responseDTO = responseDTO;
     }
 }

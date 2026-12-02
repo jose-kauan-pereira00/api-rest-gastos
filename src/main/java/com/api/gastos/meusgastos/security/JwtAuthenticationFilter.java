@@ -87,6 +87,6 @@ public class JwtAuthenticationFilter
         LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
 
         loginResponseDTO.setToken("Bearer " + token);
-        loginResponseDTO.setU
+        loginResponseDTO.setUsuario(user);
     }
 }
