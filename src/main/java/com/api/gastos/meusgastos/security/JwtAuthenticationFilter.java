@@ -1,8 +1,10 @@
 package com.api.gastos.meusgastos.security;
 
+import com.api.gastos.meusgastos.common.ConversorData;
 import com.api.gastos.meusgastos.domain.dto.usuario.LoginRequestDTO;
 import com.api.gastos.meusgastos.domain.dto.usuario.LoginResponseDTO;
 import com.api.gastos.meusgastos.domain.dto.usuario.UsuarioResponseDTO;
+import com.api.gastos.meusgastos.domain.model.ErrorResposta;
 import com.api.gastos.meusgastos.domain.model.Usuario;
 import com.google.gson.Gson;
 import io.jsonwebtoken.Jwt;
@@ -10,9 +12,11 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Date;
 import javax.naming.AuthenticationException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
@@ -96,12 +100,19 @@ public class JwtAuthenticationFilter
         response.getWriter().write(new Gson().toJson(loginResponseDTO));
     }
 
-    @Override 
+    @Override
     protected void unsuccessfulAuthentication(
         HttpServletRequest request,
         HttpServletResponse response,
         AuthenticationException err
     ) {
-        
+        String dataHora = ConversorData.converterDate(new Date());
+
+        ErrorResposta erro = new ErrorResposta(
+            dataHora,
+            HttpStatus.BAD_REQUEST.value(),
+            "Bad Request",
+            ex.getMessage()
+        );
     }
 }
