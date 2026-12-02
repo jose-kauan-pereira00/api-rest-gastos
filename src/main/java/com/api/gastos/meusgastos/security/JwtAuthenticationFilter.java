@@ -1,11 +1,16 @@
 package com.api.gastos.meusgastos.security;
 
 import com.api.gastos.meusgastos.domain.dto.usuario.LoginRequestDTO;
+import com.api.gastos.meusgastos.domain.dto.usuario.LoginResponseDTO;
+import com.api.gastos.meusgastos.domain.dto.usuario.UsuarioResponseDTO;
+import com.api.gastos.meusgastos.domain.model.Usuario;
 import io.jsonwebtoken.Jwt;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import javax.naming.AuthenticationException;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
@@ -20,6 +25,9 @@ public class JwtAuthenticationFilter
 
     private AuthenticationManager authenticationManager;
     private JwtUtil jwtUtil;
+
+    @Autowired
+    private ModelMapper mapper;
 
     public JwtAuthenticationFilter(
         AuthenticationManager authenticationManager,
@@ -68,6 +76,17 @@ public class JwtAuthenticationFilter
         FilterChain chain,
         Authentication authResult
     ) {
-        
+        Usuario user = (Usuario) authResult.getPrincipal();
+        String token = jwtUtil.generateToken(authResult);
+
+        UsuarioResponseDTO usuarioResponseDTO = mapper.map(
+            user,
+            UsuarioResponseDTO.class
+        );
+
+        LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
+
+        loginResponseDTO.setToken("Bearer " + token);
+        loginResponseDTO.setU
     }
 }
