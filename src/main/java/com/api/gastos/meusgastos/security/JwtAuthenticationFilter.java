@@ -2,6 +2,7 @@ package com.api.gastos.meusgastos.security;
 
 import com.api.gastos.meusgastos.domain.dto.usuario.LoginRequestDTO;
 import io.jsonwebtoken.Jwt;
+import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import javax.naming.AuthenticationException;
@@ -58,5 +59,15 @@ public class JwtAuthenticationFilter
         } catch (Exception e) {
             throw new InternalAuthenticationServiceException(e.getMessage());
         }
+    }
+
+    @Override
+    protected void successfulAuthentication(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain chain,
+        Authentication authResult
+    ) {
+        
     }
 }
