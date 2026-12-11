@@ -34,7 +34,7 @@ public class Titulo {
     // @JoinColumn(name = "idCentroDeCusto")
     // private CentroDeCusto centroDeCusto;
 
-    @ManyToMany
+    @ManyToMany()
     @JoinTable(
         name = "titulo_centrodecusto",
         joinColumns = @JoinColumn(name = "idTitulo"),

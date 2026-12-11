@@ -1,9 +1,6 @@
 package com.api.gastos.meusgastos.domain.model;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonBackReference;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,19 +10,20 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.util.List;
 
-@Entity 
+@Entity
 @Table(name = "centrodecusto")
 public class CentroDeCusto {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idCentroDeCusto")
     private Long id;
 
     @Column(nullable = false)
     private String descricao;
-    
+
     @Column(columnDefinition = "TEXT")
     private String observacao;
 
@@ -33,14 +31,14 @@ public class CentroDeCusto {
     @JoinColumn(name = "idUsuario")
     private Usuario usuario;
 
-    @ManyToMany(mappedBy = "centrodecusto")
+    @ManyToMany(mappedBy = "centrosDeCustos")
     @JsonBackReference
     private List<Titulo> titulos;
 
     /**
      * Getters and Setters
      */
-    
+
     public Long getId() {
         return id;
     }
@@ -80,6 +78,4 @@ public class CentroDeCusto {
     public void setTitulos(List<Titulo> titulos) {
         this.titulos = titulos;
     }
-
-    
 }
