@@ -4,8 +4,12 @@ import com.api.gastos.meusgastos.domain.dto.usuario.UsuarioResponseDTO;
 import com.api.gastos.meusgastos.domain.model.Usuario;
 import com.api.gastos.meusgastos.domain.service.UsuarioService;
 import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -37,7 +41,7 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
         HttpServletRequest request,
         HttpServletResponse response,
         FilterChain chain
-    ) {
+    ) throws IOException, ServletException {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")) {
             UsernamePasswordAuthenticationToken auth = getAuthentication(
@@ -48,6 +52,8 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
         }
+
+        chain.doFilter(request, response);
     }
 
     private UsernamePasswordAuthenticationToken getAuthentication(
