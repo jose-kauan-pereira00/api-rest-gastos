@@ -15,7 +15,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioResponseDTO> {
+public class UsuarioService
+    implements ICRUDService<UsuarioRequestDTO, UsuarioResponseDTO>
+{
 
     @Autowired
     private UsuarioRepository usuarioRepository;
@@ -23,7 +25,10 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
     @Autowired
     private ModelMapper mapper;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, ModelMapper mapper) {
+    public UsuarioService(
+        UsuarioRepository usuarioRepository,
+        ModelMapper mapper
+    ) {
         this.usuarioRepository = usuarioRepository;
         this.mapper = mapper;
     }
@@ -47,7 +52,21 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
         Optional<Usuario> usuario = usuarioRepository.findById(id);
 
         if (usuario.isEmpty()) {
-            throw new ResourceNotFoundException("User Not found in the Data Base :( " + id);
+            throw new ResourceNotFoundException(
+                "User Not found in the Data Base :( " + id
+            );
+        }
+
+        return mapper.map(usuario.get(), UsuarioResponseDTO.class);
+    }
+
+    public UsuarioResponseDTO obterPorEamil(String email) {
+        Optional<Usuario> usuario = usuarioRepository.findByEmail(email);
+
+        if (usuario.isEmpty()) {
+            throw new ResourceNotFoundException(
+                "User Not found in the Data Base :( " + email
+            );
         }
 
         return mapper.map(usuario.get(), UsuarioResponseDTO.class);
@@ -62,7 +81,9 @@ public class UsuarioService implements ICRUDService<UsuarioRequestDTO, UsuarioRe
         Optional<Usuario> opt = usuarioRepository.findByEmail(dto.getEmail());
 
         if (opt.isPresent()) {
-            throw new ResourceBadRequestException("A user already exists in the database." + dto.getEmail());
+            throw new ResourceBadRequestException(
+                "A user already exists in the database." + dto.getEmail()
+            );
         }
 
         Usuario user = mapper.map(dto, Usuario.class);

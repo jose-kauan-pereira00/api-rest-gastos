@@ -1,5 +1,6 @@
 package com.api.gastos.meusgastos.security;
 
+import com.api.gastos.meusgastos.domain.model.Usuario;
 import com.api.gastos.meusgastos.domain.service.UsuarioService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,7 +34,17 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
     ) {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")) {
-            UsernamePasswordAuthenticationToken auth = 
+            UsernamePasswordAuthenticationToken auth;
         }
+    }
+
+    private UsernamePasswordAuthenticationToken getAuthentication(
+        String token
+    ) {
+        if (jwtUtil.isValidToken(token)) {
+            String email = jwtUtil.getUserName(token);
+            Usuario user = usuarioService.
+        }
+        return null;
     }
 }
