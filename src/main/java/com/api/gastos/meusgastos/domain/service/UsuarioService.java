@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Optional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,6 +25,9 @@ public class UsuarioService
 
     @Autowired
     private ModelMapper mapper;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
 
     public UsuarioService(
         UsuarioRepository usuarioRepository,
@@ -88,8 +92,9 @@ public class UsuarioService
 
         Usuario user = mapper.map(dto, Usuario.class);
 
-        // TODO criptografar a senha
+        String senha = passwordEncoder.encode(user.getSenha());
 
+        user.setSenha(senha);
         user.setId(null);
         user.setDataCadastro(new Date());
         user = usuarioRepository.save(user);
@@ -107,6 +112,8 @@ public class UsuarioService
         Usuario user = mapper.map(dto, Usuario.class);
         // TODO criptografar a senha
 
+        String senha = passwordEncoder.encode(dto.getSenha());
+        user.setSenha(senha);
         user.setId(id);
         user.setDataInativacao(userBanco.getDataInativacao());
         user.setDataCadastro(userBanco.getDataCadastro());
