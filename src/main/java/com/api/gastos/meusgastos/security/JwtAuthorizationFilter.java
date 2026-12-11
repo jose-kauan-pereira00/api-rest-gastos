@@ -1,0 +1,29 @@
+package com.api.gastos.meusgastos.security;
+
+import com.api.gastos.meusgastos.domain.service.UsuarioService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
+
+public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
+
+    private JwtUtil jwtUtil;
+
+    @Autowired
+    private UsuarioService usuarioService;
+
+    public JwtAuthorizationFilter(
+        AuthenticationManager authenticationManager,
+        JwtUtil jwtUtil
+    ) {
+        super(authenticationManager);
+        this.jwtUtil = jwtUtil;
+    }
+
+    protected void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response
+    ) {}
+}
