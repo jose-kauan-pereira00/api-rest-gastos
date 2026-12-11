@@ -1,10 +1,12 @@
 package com.api.gastos.meusgastos.security;
 
+import com.api.gastos.meusgastos.domain.dto.usuario.UsuarioResponseDTO;
 import com.api.gastos.meusgastos.domain.model.Usuario;
 import com.api.gastos.meusgastos.domain.service.UsuarioService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -14,6 +16,9 @@ import org.springframework.security.web.authentication.www.BasicAuthenticationFi
 public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
 
     private JwtUtil jwtUtil;
+
+    @Autowired
+    private ModelMapper mapper;
 
     @Autowired
     private UsuarioService usuarioService;
@@ -43,7 +48,15 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
     ) {
         if (jwtUtil.isValidToken(token)) {
             String email = jwtUtil.getUserName(token);
-            Usuario user = usuarioService.
+            UsuarioResponseDTO userDTO = usuarioService.obterPorEamil(email);
+
+            Usuario user = mapper.map(userDTO, Usuario.class);
+
+            return new UsernamePasswordAuthenticationToken(
+                user,
+                null,
+                user.getAuthorities()
+            );
         }
         return null;
     }
