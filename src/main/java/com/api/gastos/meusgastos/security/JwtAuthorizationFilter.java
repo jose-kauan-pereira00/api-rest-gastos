@@ -1,10 +1,12 @@
 package com.api.gastos.meusgastos.security;
 
 import com.api.gastos.meusgastos.domain.service.UsuarioService;
+import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
 public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
@@ -22,8 +24,15 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
         this.jwtUtil = jwtUtil;
     }
 
+    @Override
     protected void doFilterInternal(
         HttpServletRequest request,
-        HttpServletResponse response
-    ) {}
+        HttpServletResponse response,
+        FilterChain chain
+    ) {
+        String header = request.getHeader("Authorization");
+        if (header != null && header.startsWith("Bearer ")) {
+            UsernamePasswordAuthenticat
+        }
+    }
 }
