@@ -10,6 +10,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
@@ -39,7 +40,13 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
     ) {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")) {
-            UsernamePasswordAuthenticationToken auth;
+            UsernamePasswordAuthenticationToken auth = getAuthentication(
+                header.substring(7)
+            );
+
+            if (auth != null && auth.isAuthenticated()) {
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            }
         }
     }
 
